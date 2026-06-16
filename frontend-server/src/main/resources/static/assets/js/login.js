@@ -1,10 +1,13 @@
 //  用户登录操作
 layui.form.on('submit(userLogins)', function (res) {
-    var formVal = res.field
+    var formVal = res.field  //{phone:13088889999,passWord:123456}
     var currentParams = {
         phone: formVal.phone,
         password: formVal.passWord
     }
+    //?phone=13088889999&passWord=123456
+    // @RequestBody  @ResponseBody
+    // js false: null,false,undefined
     if(!window.localStorage){
         alert("浏览器不支持localStorage");
         return false;

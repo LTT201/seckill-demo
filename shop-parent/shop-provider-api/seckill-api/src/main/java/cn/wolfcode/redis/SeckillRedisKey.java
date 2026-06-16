@@ -9,10 +9,13 @@ import java.util.concurrent.TimeUnit;
  */
 @Getter
 public enum SeckillRedisKey {
-    SECKILL_PRODUCT_LIST("seckillProductList:"),
+    SECKILL_PRODUCT_HASH("seckillProductHash:"), //秒杀商品列表前缀
     SECKILL_ORDER_HASH("seckillOrderHash:"),
-    SECKILL_STOCK_COUNT_HASH("seckillStockCount:"),
+    SECKILL_STOCK_COUNT_HASH("seckillStockCount:"),//秒杀商品库存前缀
+    USER_CLICK_REPEATE("userClickRepeate:",TimeUnit.SECONDS,20),//秒杀时用户的误点击
+    SECKILL_USER_ORDER_REPEAT("seckillUserOrderRepeat:"),//秒杀时用户的误点击
     SECKILL_REAL_COUNT_HASH("seckillRealCount:");
+
     SeckillRedisKey(String prefix, TimeUnit unit, int expireTime){
         this.prefix = prefix;
         this.unit = unit;

@@ -7,7 +7,6 @@ import java.io.Serializable;
 import java.util.Date;
 
 
-@Setter@Getter
 public class LoginLog implements Serializable {
     public static Boolean LOGIN_SUCCESS = Boolean.TRUE;
     public static Boolean LOGIN_FAIL = Boolean.FALSE;
@@ -24,4 +23,44 @@ public class LoginLog implements Serializable {
     private String loginIp;//登录IP
     private Date loginTime;///登录时间
     private Boolean state = LOGIN_SUCCESS;//登录状态
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getPhone() {
+        return phone;
+    }
+
+    public void setPhone(Long phone) {
+        this.phone = phone;
+    }
+
+    public String getLoginIp() {
+        return loginIp;
+    }
+
+    public void setLoginIp(String loginIp) {
+        this.loginIp = loginIp;
+    }
+
+    public Date getLoginTime() {
+        return loginTime;
+    }
+
+    public void setLoginTime(Date loginTime) {
+        this.loginTime = loginTime;
+    }
+
+    public Boolean getState() {
+        return state;
+    }
+
+    public void setState(Boolean state) {
+        this.state = state;
+    }
 }

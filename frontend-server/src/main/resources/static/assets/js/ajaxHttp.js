@@ -11,7 +11,11 @@ function ajaxHttp (obj, callback, err) {
             } else {
                 if (res.code === -2 || res.code === -3) {
                     localStorage.removeItem('token')
-                    $('.commodity-header').find('.seckill-shopping').css('display', 'block')
+                    //
+                    $('.commodity-header')
+                        .find('.seckill-shopping')
+                        .css('display', 'block') //block 显示class=seckill-shopping  hiidden 是隐藏
+
                     setTimeout(function () {
                         layer.confirm('请先进行登录！！', {
                             btn: ['马上登录','取消'] //按钮

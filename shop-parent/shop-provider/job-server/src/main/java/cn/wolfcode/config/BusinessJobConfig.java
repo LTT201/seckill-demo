@@ -1,5 +1,6 @@
 package cn.wolfcode.config;
 
+import cn.wolfcode.job.SeckillProductWramupJob;
 import cn.wolfcode.job.UserCacheJob;
 import cn.wolfcode.util.ElasticJobUtil;
 import com.dangdang.ddframe.job.lite.config.LiteJobConfiguration;
@@ -10,10 +11,18 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class BusinessJobConfig {
-    @Bean(initMethod = "init")
+    //@Bean(initMethod = "init")
     public SpringJobScheduler initUserCacheJob(CoordinatorRegistryCenter registryCenter, UserCacheJob userCacheJob){
         LiteJobConfiguration jobConfiguration = ElasticJobUtil.createDefaultSimpleJobConfiguration(userCacheJob.getClass(), userCacheJob.getCron());
         SpringJobScheduler springJobScheduler = new SpringJobScheduler(userCacheJob, registryCenter,jobConfiguration );
+        return springJobScheduler;
+    }
+    @Bean(initMethod = "init")
+    public SpringJobScheduler initSeckillProductWramupJob(CoordinatorRegistryCenter registryCenter,
+                                                          SeckillProductWramupJob job){
+        LiteJobConfiguration jobConfiguration =
+                ElasticJobUtil.createDefaultSimpleJobConfiguration(job.getClass(), job.getCron());
+        SpringJobScheduler springJobScheduler = new SpringJobScheduler(job, registryCenter,jobConfiguration );
         return springJobScheduler;
     }
 }

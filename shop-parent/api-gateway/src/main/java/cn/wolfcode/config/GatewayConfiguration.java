@@ -58,7 +58,7 @@ public class GatewayConfiguration {
             public Mono<ServerResponse> handleRequest(ServerWebExchange serverWebExchange, Throwable throwable) {
                 Map map = new HashMap<>();
                 map.put("code", 0);
-                map.put("message", "接口被限流了");
+                map.put("msg", "接口被限流了");
                 return ServerResponse.status(HttpStatus.OK).
                         contentType(MediaType.APPLICATION_JSON).
                         body(BodyInserters.fromValue(map));
@@ -69,9 +69,9 @@ public class GatewayConfiguration {
     @PostConstruct
     private void initCustomizedApis() {
         Set<ApiDefinition> definitions = new HashSet<>();
-        ApiDefinition api1 = new ApiDefinition("order_api1")
+        ApiDefinition api1 = new ApiDefinition("uaa_api1")
                 .setPredicateItems(new HashSet<ApiPredicateItem>() {{
-                    add(new ApiPathPredicateItem().setPattern("/order-serv/api1/**").
+                    add(new ApiPathPredicateItem().setPattern("/uaa/api/**").
                             setMatchStrategy(SentinelGatewayConstants.URL_MATCH_STRATEGY_PREFIX));
                 }});
         definitions.add(api1);
@@ -84,10 +84,10 @@ public class GatewayConfiguration {
        /* rules.add(new GatewayFlowRule("product_route")
                 .setCount(3)
                 .setIntervalSec(1)
-        );
-        rules.add(new GatewayFlowRule("order_api1").
-                setCount(1).
-                setIntervalSec(1));*/
+        );*/
+        rules.add(new GatewayFlowRule("uaa_api1").
+                setCount(3000).
+                setIntervalSec(1));
         GatewayRuleManager.loadRules(rules);
     }
 

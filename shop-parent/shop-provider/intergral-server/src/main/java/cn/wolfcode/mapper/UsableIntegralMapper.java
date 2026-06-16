@@ -33,4 +33,7 @@ public interface UsableIntegralMapper {
      * @param amount
      */
     void addIntergral(@Param("userId") Long userId, @Param("amount") Long amount);
+
+    void decrIntergral(@Param("userId") Long userId, @Param("amount") Long amount);
+
 }

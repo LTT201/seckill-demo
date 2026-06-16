@@ -5,6 +5,7 @@ import cn.wolfcode.common.web.CodeMsg;
  * Created by wolfcode-lanxw
  */
 public class SeckillCodeMsg extends CodeMsg {
+
     private SeckillCodeMsg(Integer code, String msg){
         super(code,msg);
     }
@@ -15,4 +16,6 @@ public class SeckillCodeMsg extends CodeMsg {
     public static final SeckillCodeMsg PAY_SERVER_ERROR = new SeckillCodeMsg(500205,"支付服务繁忙，稍后再试");
     public static final SeckillCodeMsg REFUND_ERROR = new SeckillCodeMsg(500206,"退款失败，请联系管理员");
     public static final SeckillCodeMsg INTERGRAL_SERVER_ERROR = new SeckillCodeMsg(500207,"操作积分失败");
+    public static final SeckillCodeMsg USER_REPEATE_CLICK_ERROR = new SeckillCodeMsg(500208,"您已经点击抢购了,不要再点了");
+
 }

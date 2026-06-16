@@ -1,20 +1,37 @@
 package cn.wolfcode.common.web;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.io.Serializable;
 
 /**
  * Created by wolfcode-lanxw
  */
-@Setter
-@Getter
-@NoArgsConstructor
-@AllArgsConstructor
 public class CodeMsg implements Serializable {
     private Integer code;
     private String msg;
+
+    public Integer getCode() {
+        return code;
+    }
+
+    public void setCode(Integer code) {
+        this.code = code;
+    }
+
+    public String getMsg() {
+        return msg;
+    }
+
+    public void setMsg(String msg) {
+        this.msg = msg;
+    }
+
+    public CodeMsg(Integer code, String msg) {
+        this.code = code;
+        this.msg = msg;
+    }
+
+    public CodeMsg() {
+    }
 }

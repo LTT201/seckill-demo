@@ -7,5 +7,8 @@
             values
             (#{tradeNo},#{outTradeNo},#{notifyTime},#{totalAmount},#{payType})
   </insert>
+    <select id="queryByNo" resultType="cn.wolfcode.domain.PayLog">
+        select * from t_pay_log where out_trade_no=#{out_trade_no}
+    </select>
 
 </mapper>

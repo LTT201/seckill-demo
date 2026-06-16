@@ -12,7 +12,8 @@ import org.springframework.web.util.pattern.PathPatternParser;
 public class CorsConfig {
     @Bean
     public CorsWebFilter corsFilter() {
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource(new PathPatternParser());
+        UrlBasedCorsConfigurationSource source =
+                new UrlBasedCorsConfigurationSource(new PathPatternParser());
         CorsConfiguration config = new CorsConfiguration();
         // 允许cookies跨域
         config.setAllowCredentials(true);
@@ -21,7 +22,7 @@ public class CorsConfig {
         // #允许访问的头信息,*表示全部
         config.addAllowedHeader("*");
         // 预检请求的缓存时间（秒），即在这个时间段里，对于相同的跨域请求不会再预检了
-        config.setMaxAge(18000L);
+        config.setMaxAge(18000L); //缓存的存活时间 5h
         // 允许提交请求的方法，*表示全部允许
         config.addAllowedMethod("*");
         source.registerCorsConfiguration("/**", config);

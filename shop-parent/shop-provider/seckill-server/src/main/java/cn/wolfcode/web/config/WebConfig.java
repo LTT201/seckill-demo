@@ -12,16 +12,19 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-    @Bean
-    public RequireLoginInterceptor requireLoginInterceptor(StringRedisTemplate redisTemplate){
-        return new RequireLoginInterceptor(redisTemplate);
-    }
+
     @Bean
     public FeignRequestInterceptor feignRequestInterceptor(){
         return new FeignRequestInterceptor();
     }
+
+    @Bean
+    public RequireLoginInterceptor requireLoginInterceptor(StringRedisTemplate redisTemplate){
+        return new RequireLoginInterceptor(redisTemplate);
+    }
     @Autowired
     private RequireLoginInterceptor requireLoginInterceptor;
+
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(requireLoginInterceptor)

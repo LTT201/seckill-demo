@@ -1,12 +1,14 @@
 package cn.wolfcode.common.exception;
 
 import cn.wolfcode.common.web.Result;
+import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 /**
  * Created by wolfcode-lanxw
  */
+//@ControllerAdvice  开关
 public class CommonControllerAdvice {
     @ExceptionHandler(BusinessException.class)
     @ResponseBody

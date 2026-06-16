@@ -26,27 +26,34 @@ import java.util.Set;
 @RefreshScope
 @Slf4j
 public class UserCacheJob implements SimpleJob {
+
     @Value("${jobCron.userCache}")
     private String cron;
+
     @Autowired
     private StringRedisTemplate redisTemplate;
+
     @Override
     public void execute(ShardingContext shardingContext) {
         doWork();
     }
     private void doWork() {
+        //获取当前系统时间
         Calendar calendar = Calendar.getInstance();
+        //修改时间为7天前的同一时刻
         calendar.add(Calendar.DATE,-7);
-        //获取7天前的日期
+        //获取7天前的日期  t1
         Long max = calendar.getTime().getTime();
+
         String userZSetKey = JobRedisKey.USER_ZSET.getRealKey("");
         String userHashKey = JobRedisKey.USER_HASH.getRealKey("");
+
         Set<String> ids = redisTemplate.opsForZSet().rangeByScore(userZSetKey, 0, max);
         //删除7天前的用户缓存数据
         if(ids.size()>0){
             redisTemplate.opsForHash().delete(userHashKey,ids.toArray());
         }
-        redisTemplate.opsForZSet().removeRangeByScore(userZSetKey,0,calendar.getTime().getTime());
+        redisTemplate.opsForZSet().removeRangeByScore(userZSetKey,0,max);
     }
 
 

@@ -1,10 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="cn.wolfcode.mapper.OrderInfoMapper" >
+ 
+
   <select id="find" resultType="cn.wolfcode.domain.OrderInfo" >
     select * from t_order_info where order_no = #{orderNo}
   </select>
-  <insert id="insert" useGeneratedKeys="true" keyProperty="id" >
+    <select id="queryByUidAndSeckillId" resultType="cn.wolfcode.domain.OrderInfo">
+      select * from t_order_info where user_id = #{userPhone} and seckill_id = #{seckillId}
+    </select>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id" >
     insert into t_order_info (order_no,user_id,product_id,product_img,delivery_addr_id,product_name,product_count,product_price,seckill_price,status,create_date,pay_date,seckill_date,seckill_time,seckill_id,intergral)
             values
             (#{orderNo},#{userId},#{productId},#{productImg},#{deliveryAddrId},#{productName},#{productCount},#{productPrice},#{seckillPrice},#{status},#{createDate},#{payDate},#{seckillDate},#{seckillTime},#{seckillId},#{intergral})

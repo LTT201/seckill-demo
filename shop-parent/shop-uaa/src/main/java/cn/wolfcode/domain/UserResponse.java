@@ -7,8 +7,39 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
-@Setter@Getter@AllArgsConstructor@NoArgsConstructor
 public class UserResponse {
     private String token;
     private UserInfo userInfo;
+
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
+    public UserInfo getUserInfo() {
+        return userInfo;
+    }
+
+    public void setUserInfo(UserInfo userInfo) {
+        this.userInfo = userInfo;
+    }
+
+    public UserResponse(String token, UserInfo userInfo) {
+        this.token = token;
+        this.userInfo = userInfo;
+    }
+
+    public UserResponse() {
+    }
+
+    @Override
+    public String toString() {
+        return "UserResponse{" +
+                "token='" + token + '\'' +
+                ", userInfo=" + userInfo +
+                '}';
+    }
 }

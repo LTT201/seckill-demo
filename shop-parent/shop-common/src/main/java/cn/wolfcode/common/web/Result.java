@@ -2,6 +2,7 @@ package cn.wolfcode.common.web;
 
 import lombok.Getter;
 import lombok.Setter;
+import cn.wolfcode.common.web.CodeMsg;
 
 import java.io.Serializable;
 
@@ -36,6 +37,7 @@ public class Result<T> implements Serializable {
     public static Result defaultError(){
         return new Result(ERROR_CODE,ERROR_MESSAGE,null);
     }
+
     public boolean hasError(){
         //状态吗！=200 说明有错误.
         return this.code!=SUCCESS_CODE;

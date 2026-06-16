@@ -12,4 +12,7 @@ public interface PayLogMapper {
      * @return
      */
     int insert(PayLog payLog);
+
+    PayLog queryByNo(String out_trade_no);
+
 }

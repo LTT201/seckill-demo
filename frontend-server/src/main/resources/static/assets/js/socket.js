@@ -3,14 +3,16 @@ function createScoket(token){
     if(typeof(WebSocket) == "undefined") {
         console.log("您的浏览器不支持WebSocket");
     }else{
+        // ws://localhost:9000/ws/688eff9c10b94b25a77c8e041075f6ee
         var host = window.location.origin.replace("http:","ws:")
         //实现化WebSocket对象，指定要连接的服务器地址与端口  建立连接
-        socket = new WebSocket(host+":9000/ws/"+token);
+        socket = new WebSocket(host+":9000/ws/"+token); //ws://localhost:9000/ws  /688eff9c10b94b25a77c8e041075f6ee
         //打开事件
         socket.onopen = function() {
             console.log("Socket 已打开");
             //socket.send("这是来自客户端的消息" + location.href + new Date());
         };
+
         //获得消息事件
         socket.onmessage = function(result) {
             var data = $.parseJSON(result.data);

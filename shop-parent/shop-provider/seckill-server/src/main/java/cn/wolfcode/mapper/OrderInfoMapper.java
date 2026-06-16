@@ -45,4 +45,7 @@ public interface OrderInfoMapper {
      * @return
      */
     int changeRefundStatus(@Param("orderNo") String outTradeNo, @Param("status") Integer statusRefund);
+
+    OrderInfo queryByUidAndSeckillId(@Param("userPhone") Long userPhone, @Param("seckillId") Long seckillId);
+
 }

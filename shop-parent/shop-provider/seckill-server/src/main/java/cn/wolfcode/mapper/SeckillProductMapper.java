@@ -33,4 +33,15 @@ public interface SeckillProductMapper {
      * @return
      */
     int getStockCount(Long seckillId);
+    /**
+     * 获取当天的秒杀商品信息
+     * @return
+     */
+    List<SeckillProduct> queryAllCurrentlySeckillProduct();
+    /**
+     * 根据秒杀 id获取秒杀商品信息
+     * @return
+     */
+    SeckillProduct selectByPrimaryKey(Long seckillId);
+
 }

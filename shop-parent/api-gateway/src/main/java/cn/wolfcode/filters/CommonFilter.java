@@ -2,7 +2,7 @@ package cn.wolfcode.filters;
 
 import cn.wolfcode.common.constants.CommonConstants;
 import cn.wolfcode.redis.CommonRedisKey;
-import org.apache.commons.lang.StringUtils;
+import org.springframework.util.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -34,16 +34,24 @@ public class CommonFilter implements GlobalFilter {
                 header(CommonConstants.REAL_IP,exchange.getRequest().getRemoteAddress().getHostString()).
                 header(CommonConstants.FEIGN_REQUEST_KEY,CommonConstants.FEIGN_REQUEST_FALSE).
                 build();
+
         return chain.filter(exchange.mutate().request(request).build()).then(Mono.fromRunnable(()->{
             /**
              * post拦截逻辑
              * 在请求执行完微服务之后,需要刷新token在redis的时间
              * 判断token不为空 && Redis还存在这个token对于的key,这时候需要延长Redis中对应key的有效时间.
              */
-            String token,redisKey;
-            if(!StringUtils.isEmpty(token =exchange.getRequest().getHeaders().getFirst(CommonConstants.TOKEN_NAME))
-                    && redisTemplate.hasKey(redisKey = CommonRedisKey.USER_TOKEN.getRealKey(token))){
-                redisTemplate.expire(redisKey, CommonRedisKey.USER_TOKEN.getExpireTime(), CommonRedisKey.USER_TOKEN.getUnit());
+            String token,
+                    redisKey;
+            if(!StringUtils.isEmpty(  //登录后的访问
+                    token =exchange.getRequest().getHeaders().getFirst(CommonConstants.TOKEN_NAME))
+                    && redisTemplate.hasKey( //30m之内的有效访问
+                            redisKey = CommonRedisKey.USER_TOKEN.getRealKey(token))){
+                redisTemplate
+                         //重新设定过期时间  续命30m
+                        .expire(redisKey,
+                                CommonRedisKey.USER_TOKEN.getExpireTime(),
+                                CommonRedisKey.USER_TOKEN.getUnit());
             }
         }));
     }
